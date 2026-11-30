@@ -70,6 +70,10 @@ interface HasSEORobotsAttributes
 
 - `initializeHasSEORobotsAttributesTrait()`: `mergeFillable(['seo_noindex', 'seo_nofollow'])`, and
   `mergeCasts()` both to `boolean`.
+- `isSEONoIndex()` / `isSEONoFollow()` read the raw attributes (`getAttributes()[...] ?? false`), not
+  `$this->seo_noindex`. A table without the columns (migration not run yet) or a query that selects
+  other columns then counts as off, instead of throwing a `MissingAttributeException` when
+  `Model::preventAccessingMissingAttributes()` is on (added in v4.4.1).
 - `getSEORobots()` returns `null` when neither flag is set. Otherwise it returns the set flags in a fixed order:
   `noindex`, `nofollow`, `noindex, nofollow`. It never returns `index` or `follow`, because those are
   the defaults and the robots tag would only add noise.

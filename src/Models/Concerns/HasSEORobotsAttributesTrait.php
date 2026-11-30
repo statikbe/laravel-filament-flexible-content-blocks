@@ -19,12 +19,12 @@ trait HasSEORobotsAttributesTrait
 
     public function isSEONoIndex(): bool
     {
-        return (bool) $this->seo_noindex;
+        return $this->getSEORobotsFlag('seo_noindex');
     }
 
     public function isSEONoFollow(): bool
     {
-        return (bool) $this->seo_nofollow;
+        return $this->getSEORobotsFlag('seo_nofollow');
     }
 
     public function getSEORobots(): ?string
@@ -35,5 +35,15 @@ trait HasSEORobotsAttributesTrait
         ]));
 
         return $directives ? implode(', ', $directives) : null;
+    }
+
+    /**
+     * Reads the raw attribute, so a missing column (e.g. the migration has not run yet, or a query that
+     * selects other columns) counts as off instead of throwing a MissingAttributeException when
+     * Model::preventAccessingMissingAttributes() is enabled.
+     */
+    protected function getSEORobotsFlag(string $attribute): bool
+    {
+        return (bool) ($this->getAttributes()[$attribute] ?? false);
     }
 }

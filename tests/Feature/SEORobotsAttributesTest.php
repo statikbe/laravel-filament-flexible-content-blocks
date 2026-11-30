@@ -1,6 +1,7 @@
 <?php
 
 use Filament\Schemas\Components\Component;
+use Illuminate\Database\Eloquent\Model;
 use Statikbe\FilamentFlexibleContentBlocks\Filament\Form\Fields\Groups\SEOFields;
 use Statikbe\FilamentFlexibleContentBlocks\Filament\Form\Fields\SEONoFollowField;
 use Statikbe\FilamentFlexibleContentBlocks\Filament\Form\Fields\SEONoIndexField;
@@ -79,4 +80,21 @@ it('shows the robots toggles in the SEO fields when enabled', function () {
 
     expect($classes)->toContain(SEONoIndexField::class)
         ->and($classes)->toContain(SEONoFollowField::class);
+});
+
+it('treats missing robots columns as off, also when accessing missing attributes is prevented', function () {
+    Page::factory()->create(['seo_noindex' => true, 'seo_nofollow' => true]);
+
+    // Selecting without the robots columns behaves like a table where the migration has not run yet.
+    Model::preventAccessingMissingAttributes();
+
+    try {
+        $page = Page::query()->select(['id'])->firstOrFail();
+
+        expect($page->isSEONoIndex())->toBeFalse()
+            ->and($page->isSEONoFollow())->toBeFalse()
+            ->and($page->getSEORobots())->toBeNull();
+    } finally {
+        Model::preventAccessingMissingAttributes(false);
+    }
 });
