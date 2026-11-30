@@ -32,6 +32,8 @@ return new class extends Migration
             $table->string('seo_title')->nullable();
             $table->text('seo_description')->nullable();
             $table->json('seo_keywords')->nullable();
+            $table->boolean('seo_noindex')->default(false);
+            $table->boolean('seo_nofollow')->default(false);
 
             //Overview:
             $table->string('overview_title')->nullable();
