@@ -2,6 +2,14 @@
 
 All notable changes to `laravel-filament-flexible-content-blocks` will be documented in this file.
 
+## v4.4.1 - 2026-11-30
+
+### What's Changed
+
+* Treat missing SEO robots db columns as off by @sten in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/119
+
+**Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v4.4.0...v4.4.1
+
 ## v4.4.0 - 2026-11-30
 
 ### What's Changed
