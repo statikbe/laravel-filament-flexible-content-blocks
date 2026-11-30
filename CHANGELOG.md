@@ -2,6 +2,16 @@
 
 All notable changes to `laravel-filament-flexible-content-blocks` will be documented in this file.
 
+## v4.4.0 - 2026-11-30
+
+### What's Changed
+
+* added support for noindex and nofollow fields for robots
+* chore(deps): bump vite from 8.3.7 to 8.3.8 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/116
+* chore(deps): bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.3 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/118
+
+**Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v4.3.0...v4.4.0
+
 ## v4.3.0 - 2026-11-16
 
 ### What's Changed
