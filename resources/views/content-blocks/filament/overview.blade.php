@@ -11,7 +11,7 @@
 @endphp
 
 @if ($overviewItems)
-    <div class="{{ $getBackgroundColourClass() }}">
+    <div @class(['content-block content-block--overview', $getBackgroundColourClass()])>
         @if($title)
             <h2 class="mb-4 text-xl font-bold text-gray-900 dark:text-white">{{ $replaceParameters($title) }}</h2>
         @endif

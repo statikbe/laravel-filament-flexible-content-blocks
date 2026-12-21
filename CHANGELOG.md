@@ -2,6 +2,12 @@
 
 All notable changes to `laravel-filament-flexible-content-blocks` will be documented in this file.
 
+## Unreleased
+
+* `filament` theme: the call-to-action and collapsible group blocks now apply their background colour
+* `filament` theme: blocks get the `content-block content-block--{block}` hook classes, like the `tailwind` theme
+* README: how to style block previews with the `filament` theme
+
 ## v4.4.1 - 2026-11-30
 
 ### What's Changed
