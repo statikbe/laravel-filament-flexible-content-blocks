@@ -2,6 +2,15 @@
 
 All notable changes to `laravel-filament-flexible-content-blocks` will be documented in this file.
 
+## v4.5.0 - 2026-12-21
+
+### What's Changed
+
+* Apply background colours and hook classes in the filament theme by @sten in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/125
+* Added per model content block theme by @sevbesau in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/117
+
+**Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v4.4.1...v4.5.0
+
 ## Unreleased
 
 * Models can choose their own content block theme by implementing `HasContentBlocksTheme`. The theme applies to everything rendered inside `ContentBlocks`, `Hero`, a block or the editor preview, so embedded components need no arguments. `FilamentFlexibleBlocksConfig::withTheme()` takes a model or a theme name to render other views in a theme
