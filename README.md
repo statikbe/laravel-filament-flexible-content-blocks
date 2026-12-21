@@ -202,6 +202,21 @@ and hero image if no SEO fields are completed. Implement the
 [HasSEOAttributesTrait](src%2FModels%2FConcerns%2FHasSEOAttributesTrait.php) or the
 [HasTranslatedSEOAttributesTrait](src%2FModels%2FConcerns%2FHasTranslatedSEOAttributesTrait.php) for translatable content.   
 
+#### __[HasSEORobotsAttributes](src%2FModels%2FContracts%2FHasSEORobotsAttributes.php)__:
+This lets editors hide a record from search engines (`noindex`) and stop search engines from following its links 
+(`nofollow`). The fields are opt-in and not translatable: whether a page should be indexed belongs to the page, not to 
+one of its translations. Implement it with [HasSEORobotsAttributesTrait](src%2FModels%2FConcerns%2FHasSEORobotsAttributesTrait.php)
+(also for translatable models) and add the columns to your migration:
+
+```php
+$table->boolean('seo_noindex')->default(false);
+$table->boolean('seo_nofollow')->default(false);
+```
+
+Then show the toggles in the SEO tab with `SEOFields::create(robots: true)`.
+
+The package only stores the flags. Your frontend has to output the robots meta tag, see [rendering SEO tags](#rendering-seo-tags).
+
 #### __[Linkable](src%2FModels%2FContracts%2FLinkable.php)__:
 Add this interface if you want to use the model to link in call-to-actions to create dynamic URL's, or if you want to
 use the view action in the Filament table. The interface asks you to implement two functions one to get the url where the 
@@ -377,7 +392,17 @@ __Note:__ The `x-flexible-hero` component requires [Alpine.js](https://alpinejs.
 
 If you want to customise these component views, you can [publish the views](#installation).
 
-You can use the SEO library of your preference to render the SEO tags on the page, e.g. with [`artesaos/seotools`](https://github.com/artesaos/seotools).
+<a name="rendering-seo-tags"></a>You can use the SEO library of your preference to render the SEO tags on the page, e.g. with [`artesaos/seotools`](https://github.com/artesaos/seotools).
+
+If your model implements [HasSEORobotsAttributes](src%2FModels%2FContracts%2FHasSEORobotsAttributes.php), also output the 
+robots meta tag. `getSEORobots()` returns `noindex`, `nofollow`, `noindex, nofollow`, or `null` when both flags are off, 
+so the default robots behaviour is kept:
+
+```php
+if ($robots = $page->getSEORobots()) {
+    SEOMeta::setRobots($robots);
+}
+```
 
 ### 5. Configure tailwind
 
@@ -436,7 +461,7 @@ Because this theme is built on Filament's own components (`<x-filament::section>
 @source '../../../../config/filament-flexible-content-blocks.php';
 ```
 
-3. Styling for the background-colour classes. Each block outputs the class name configured under `background_colours` in the config file (`content-block_bg--default`, `content-block_bg--primary`, …) — the theme applies the class, your CSS decides how it looks. The default option is meant to be a no-op so the block stays flat; the others can be turned into tinted panels, for example:
+3. Styling for the background-colour classes. Each block with a background colour option outputs the class name configured under `background_colours` in the config file (`content-block_bg--default`, `content-block_bg--primary`, …) — the theme applies the class, your CSS decides how it looks. The default option is meant to be a no-op so the block stays flat; the others can be turned into tinted panels, for example:
 
 ```css
 .content-block_bg--default {
@@ -465,6 +490,17 @@ Because this theme is built on Filament's own components (`<x-filament::section>
 ```
 
 Then rebuild the theme (`npm run build`, `vite build`, or your project's build command).
+
+Every block of this theme also gets the hook classes `content-block content-block--{block}` (e.g. `content-block--text-image`), like the `tailwind` theme, so you can target blocks in your CSS.
+
+**Block previews:** the editor renders [block previews](documentation/configuration.md#block-previews) in a shadow DOM that only loads `block_preview.stylesheet`, not the CSS of the Filament panel. With this theme, point it at your panel theme so the previews are styled:
+
+```php
+'block_preview' => [
+    // ...
+    'stylesheet' => 'resources/css/filament/admin/theme.css',
+],
+```
 
 ### Theme per model
 

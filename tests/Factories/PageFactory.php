@@ -25,6 +25,8 @@ class PageFactory extends Factory
             'seo_title' => $this->faker->sentence(6),
             'seo_description' => $this->faker->paragraph(), // Textarea, not RichEditor
             'seo_keywords' => json_encode([$this->faker->word(), $this->faker->word()]),
+            'seo_noindex' => false,
+            'seo_nofollow' => false,
             'overview_title' => $this->faker->sentence(4),
             'overview_description' => '<p>'.$this->faker->paragraph().'</p>',
             'content_blocks' => json_encode([]),

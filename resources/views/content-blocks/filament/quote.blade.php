@@ -1,4 +1,4 @@
-<div class="{{ $getBackgroundColourClass() }}">
+<div @class(['content-block content-block--quote', $getBackgroundColourClass()])>
     <div @class([
         'grid grid-cols-1 gap-6 items-center',
         'md:grid-cols-2' => $hasImage() && $imagePosition !== 'center',

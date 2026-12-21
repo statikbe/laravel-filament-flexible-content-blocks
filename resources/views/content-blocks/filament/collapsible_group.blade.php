@@ -1,4 +1,4 @@
-<div class="space-y-4">
+<div @class(['content-block content-block--collapsible-group space-y-4', $getBackgroundColourClass()])>
     @if ($groupTitle)
         <h2 class="text-xl font-bold text-gray-900 dark:text-white">{{ $replaceParameters($groupTitle) }}</h2>
     @endif

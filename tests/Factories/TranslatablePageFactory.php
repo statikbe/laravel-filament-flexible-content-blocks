@@ -26,6 +26,8 @@ class TranslatablePageFactory extends Factory
             'seo_title' => ['en' => $this->faker->sentence(6), 'nl' => $this->faker->sentence(6)],
             'seo_description' => ['en' => $this->faker->paragraph(), 'nl' => $this->faker->paragraph()],
             'seo_keywords' => ['en' => [$this->faker->word(), $this->faker->word()], 'nl' => [$this->faker->word(), $this->faker->word()]],
+            'seo_noindex' => false,
+            'seo_nofollow' => false,
             'overview_title' => ['en' => $this->faker->sentence(4), 'nl' => $this->faker->sentence(4)],
             'overview_description' => ['en' => '<p>'.$this->faker->paragraph().'</p>', 'nl' => '<p>'.$this->faker->paragraph().'</p>'],
             'content_blocks' => [],

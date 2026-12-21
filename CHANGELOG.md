@@ -7,6 +7,27 @@ All notable changes to `laravel-filament-flexible-content-blocks` will be docume
 * Models can choose their own content block theme by implementing `HasContentBlocksTheme`. The theme applies to everything rendered inside `ContentBlocks`, `Hero`, a block or the editor preview, so embedded components need no arguments. `FilamentFlexibleBlocksConfig::withTheme()` takes a model or a theme name to render other views in a theme
 * A missing view in a theme now throws a `ThemeViewNotFoundException` (an `InvalidArgumentException`, like before) that names the missing view and how to add it. The new `theme_fallback` config option renders the view of another theme instead
 * Added the missing `text` block view to the `filament` theme
+* `filament` theme: the call-to-action and collapsible group blocks now apply their background colour
+* `filament` theme: blocks get the `content-block content-block--{block}` hook classes, like the `tailwind` theme
+* README: how to style block previews with the `filament` theme
+
+## v4.4.1 - 2026-11-30
+
+### What's Changed
+
+* Treat missing SEO robots db columns as off by @sten in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/119
+
+**Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v4.4.0...v4.4.1
+
+## v4.4.0 - 2026-11-30
+
+### What's Changed
+
+* added support for noindex and nofollow fields for robots
+* chore(deps): bump vite from 8.3.7 to 8.3.8 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/116
+* chore(deps): bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.3 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/118
+
+**Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v4.3.0...v4.4.0
 
 ## v4.3.0 - 2026-11-16
 
