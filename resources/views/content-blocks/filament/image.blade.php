@@ -1,4 +1,4 @@
-<div class="{{ $getBackgroundColourClass() }}">
+<div @class(['content-block content-block--image', $getBackgroundColourClass()])>
     <div @class([
         $getImageWidthClass(),
         'mr-auto' => $imagePosition === 'left',

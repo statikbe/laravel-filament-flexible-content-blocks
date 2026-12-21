@@ -1,4 +1,4 @@
-<x-filament::section aria-label="video">
+<x-filament::section class="content-block content-block--video" aria-label="video">
     @if ($hasOverlayImage())
         <div x-data="{ isPlaying: false, embedUrl: '{{ $getEmbedSrc() }}' }" class="cursor-pointer group" aria-hidden="true">
             <div class="relative flex items-center justify-center overflow-hidden rounded-xl" x-show="!isPlaying" x-transition>

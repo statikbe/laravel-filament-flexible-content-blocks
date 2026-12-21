@@ -461,7 +461,7 @@ Because this theme is built on Filament's own components (`<x-filament::section>
 @source '../../../../config/filament-flexible-content-blocks.php';
 ```
 
-3. Styling for the background-colour classes. Each block outputs the class name configured under `background_colours` in the config file (`content-block_bg--default`, `content-block_bg--primary`, …) — the theme applies the class, your CSS decides how it looks. The default option is meant to be a no-op so the block stays flat; the others can be turned into tinted panels, for example:
+3. Styling for the background-colour classes. Each block with a background colour option outputs the class name configured under `background_colours` in the config file (`content-block_bg--default`, `content-block_bg--primary`, …) — the theme applies the class, your CSS decides how it looks. The default option is meant to be a no-op so the block stays flat; the others can be turned into tinted panels, for example:
 
 ```css
 .content-block_bg--default {
@@ -490,6 +490,17 @@ Because this theme is built on Filament's own components (`<x-filament::section>
 ```
 
 Then rebuild the theme (`npm run build`, `vite build`, or your project's build command).
+
+Every block of this theme also gets the hook classes `content-block content-block--{block}` (e.g. `content-block--text-image`), like the `tailwind` theme, so you can target blocks in your CSS.
+
+**Block previews:** the editor renders [block previews](documentation/configuration.md#block-previews) in a shadow DOM that only loads `block_preview.stylesheet`, not the CSS of the Filament panel. With this theme, point it at your panel theme so the previews are styled:
+
+```php
+'block_preview' => [
+    // ...
+    'stylesheet' => 'resources/css/filament/admin/theme.css',
+],
+```
 
 ## AI features
 
