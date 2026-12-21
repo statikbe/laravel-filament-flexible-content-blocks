@@ -502,6 +502,39 @@ Every block of this theme also gets the hook classes `content-block content-bloc
 ],
 ```
 
+### Theme per model
+
+A model can pick its own theme instead of the global one by implementing `HasContentBlocksTheme`. Return `null` or an empty string to use the config theme.
+
+```php
+use Statikbe\FilamentFlexibleContentBlocks\Models\Contracts\HasContentBlocksTheme;
+
+class Page extends Model implements HasContentBlocksTheme // , HasContentBlocks, ...
+{
+    public function getContentBlocksTheme(): ?string
+    {
+        return 'filament';
+    }
+}
+```
+
+The `ContentBlocks` and `Hero` components, the blocks of that model and the block preview in the editor render in that model's theme. Every component they embed (`Card`, `CallToAction`, `OverviewCard`, `BackgroundVideo` and your own) follows that theme through `FilamentFlexibleBlocksConfig::getViewThemePrefix()`, so nothing has to be passed down. The cards of an overview block render in the theme of the page that lists them, not in the theme of the listed models.
+
+The theme only applies while those components render. To render something else in a theme, e.g. a view you render yourself, wrap it in `FilamentFlexibleBlocksConfig::withTheme()`, which takes a model or a theme name:
+
+```php
+FilamentFlexibleBlocksConfig::withTheme($page, fn () => view('my-page', ['page' => $page])->render());
+FilamentFlexibleBlocksConfig::withTheme('filament', fn () => ...);
+```
+
+### Missing theme views
+
+When a theme has no view for a block or component, for example a block style or a custom block without a view in the `filament` theme, a `ThemeViewNotFoundException` names the missing view and where to add it. To render the view of another theme instead, set a fallback theme in the config:
+
+```php
+'theme_fallback' => 'tailwind',
+```
+
 ## AI features
 
 We are dreaming up some exciting new AI-based features to ease content creation and translation. The first has arrived:

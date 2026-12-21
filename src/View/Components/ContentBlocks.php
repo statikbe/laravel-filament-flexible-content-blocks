@@ -6,6 +6,7 @@ use Illuminate\View\Component;
 use Statikbe\FilamentFlexibleContentBlocks\ContentBlocks\AbstractContentBlock;
 use Statikbe\FilamentFlexibleContentBlocks\FilamentFlexibleBlocksConfig;
 use Statikbe\FilamentFlexibleContentBlocks\Models\Contracts\HasContentBlocks;
+use Statikbe\FilamentFlexibleContentBlocks\View\ThemeScopedView;
 
 class ContentBlocks extends Component
 {
@@ -14,8 +15,14 @@ class ContentBlocks extends Component
      */
     public array $contentBlocks = [];
 
+    /**
+     * The theme of the page, resolved when the component is created.
+     */
+    private ?string $contentBlocksTheme;
+
     public function __construct(HasContentBlocks $page)
     {
+        $this->contentBlocksTheme = FilamentFlexibleBlocksConfig::resolveTheme($page);
         $this->contentBlocks = $this->createBlocks($page);
     }
 
@@ -44,9 +51,10 @@ class ContentBlocks extends Component
 
     public function render()
     {
-        $themePrefix = FilamentFlexibleBlocksConfig::getViewThemePrefix();
-
-        return view("filament-flexible-content-blocks::components.{$themePrefix}content-blocks");
+        return ThemeScopedView::make(
+            FilamentFlexibleBlocksConfig::getThemedViewName('components', 'content-blocks', $this->contentBlocksTheme),
+            $this->contentBlocksTheme
+        );
     }
 
     /**

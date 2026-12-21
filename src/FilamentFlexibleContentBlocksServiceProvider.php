@@ -12,6 +12,7 @@ use Statikbe\FilamentFlexibleContentBlocks\View\Components\Card;
 use Statikbe\FilamentFlexibleContentBlocks\View\Components\ContentBlocks;
 use Statikbe\FilamentFlexibleContentBlocks\View\Components\Hero;
 use Statikbe\FilamentFlexibleContentBlocks\View\Components\OverviewCard;
+use Statikbe\FilamentFlexibleContentBlocks\View\ThemeScope;
 
 class FilamentFlexibleContentBlocksServiceProvider extends PackageServiceProvider
 {
@@ -40,6 +41,12 @@ class FilamentFlexibleContentBlocksServiceProvider extends PackageServiceProvide
             ->hasTranslations()
             ->hasAssets()
             ->hasCommand(UpgradeSpatieImageFieldsCommand::class);
+    }
+
+    public function packageRegistered(): void
+    {
+        // scoped: Octane and queue workers get a fresh theme scope for every request or job.
+        $this->app->scoped(ThemeScope::class);
     }
 
     public function packageBooted(): void

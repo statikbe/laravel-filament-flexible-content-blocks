@@ -35,8 +35,6 @@ class CallToAction extends Component
 
     public function render()
     {
-        $themePrefix = FilamentFlexibleBlocksConfig::getViewThemePrefix();
-
-        return view("filament-flexible-content-blocks::components.{$themePrefix}call-to-action");
+        return view(FilamentFlexibleBlocksConfig::getThemedViewName('components', 'call-to-action'));
     }
 }

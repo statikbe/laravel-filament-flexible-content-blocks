@@ -36,7 +36,7 @@ class FaqBlock extends AbstractContentBlock { /* ... */ }
 | --- | --- |
 | `getName()` = `'filament-flexible-content-blocks::' . getNameSuffix()` | Your block is named as if it were a package block, and its media collection and stored `type` key sit in the package namespace. |
 | `getLabel()` / `getFieldLabel()` | Labels are looked up in `filament-flexible-content-blocks::filament-flexible-content-blocks.form_component.content_blocks.*`, so your block shows the raw translation key in the builder. |
-| `render()` | Renders `filament-flexible-content-blocks::content-blocks.{theme}{suffix}`, a view inside the package that does not exist for your block - `View not found`. |
+| `render()` | Renders `filament-flexible-content-blocks::content-blocks.{theme}{suffix}`, a view inside the package that does not exist for your block - `ThemeViewNotFoundException`. |
 
 The class doc-block says so too: *"Blocks implemented outside of the filament-flexible-content-blocks
 package should extend AbstractContentBlock!"*

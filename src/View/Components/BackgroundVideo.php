@@ -30,9 +30,7 @@ class BackgroundVideo extends Component
 
     public function render()
     {
-        $themePrefix = FilamentFlexibleBlocksConfig::getViewThemePrefix();
-
-        return view("filament-flexible-content-blocks::components.{$themePrefix}background-video");
+        return view(FilamentFlexibleBlocksConfig::getThemedViewName('components', 'background-video'));
     }
 
     public static function determineVideoPlatform(MediaObject $videoMediaObject): ?VideoPlatform

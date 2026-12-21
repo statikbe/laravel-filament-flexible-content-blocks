@@ -13,10 +13,16 @@ use Statikbe\FilamentFlexibleContentBlocks\Models\Contracts\HasHeroImageAttribut
 use Statikbe\FilamentFlexibleContentBlocks\Models\Contracts\HasHeroVideoAttribute;
 use Statikbe\FilamentFlexibleContentBlocks\Models\Contracts\HasIntroAttribute;
 use Statikbe\FilamentFlexibleContentBlocks\Models\Contracts\HasPageAttributes;
+use Statikbe\FilamentFlexibleContentBlocks\View\ThemeScopedView;
 
 class Hero extends Component
 {
     public HasPageAttributes|HasHeroImageAttributes|HasHeroCallToActionsAttribute|HasIntroAttribute|HasHeroVideoAttribute $page;
+
+    /**
+     * The theme of the page, resolved when the component is created.
+     */
+    private ?string $contentBlocksTheme;
 
     public string $title;
 
@@ -32,6 +38,7 @@ class Hero extends Component
     public function __construct(HasPageAttributes|HasHeroImageAttributes|HasHeroCallToActionsAttribute|HasIntroAttribute|HasHeroVideoAttribute $page)
     {
         $this->page = $page;
+        $this->contentBlocksTheme = FilamentFlexibleBlocksConfig::resolveTheme($page);
 
         if ($page->getTitle()) {
             $this->title = $page->getTitle();
@@ -91,8 +98,9 @@ class Hero extends Component
 
     public function render()
     {
-        $themePrefix = FilamentFlexibleBlocksConfig::getViewThemePrefix();
-
-        return view("filament-flexible-content-blocks::components.{$themePrefix}hero");
+        return ThemeScopedView::make(
+            FilamentFlexibleBlocksConfig::getThemedViewName('components', 'hero', $this->contentBlocksTheme),
+            $this->contentBlocksTheme
+        );
     }
 }

@@ -17,8 +17,6 @@ class OverviewCard extends Component
 
     public function render()
     {
-        $themePrefix = FilamentFlexibleBlocksConfig::getViewThemePrefix();
-
-        return view("filament-flexible-content-blocks::components.{$themePrefix}overview-card");
+        return view(FilamentFlexibleBlocksConfig::getThemedViewName('components', 'overview-card'));
     }
 }

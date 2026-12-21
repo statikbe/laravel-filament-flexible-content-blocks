@@ -62,6 +62,13 @@ return [
     'theme' => 'tailwind',
 
     /*
+     | When a block or component view does not exist in the theme it renders in (e.g. a block style or custom block
+     | without a view in the `filament` theme), a ThemeViewNotFoundException explains which view is missing.
+     | Set a theme name here, e.g. `tailwind`, to render that theme's view instead of throwing.
+     */
+    'theme_fallback' => null,
+
+    /*
      |--------------------------------------------------------------------------
      | Image conversions
      |--------------------------------------------------------------------------
