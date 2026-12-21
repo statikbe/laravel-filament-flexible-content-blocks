@@ -9,14 +9,17 @@ use Statikbe\FilamentFlexibleContentBlocks\ContentBlocks\HtmlBlock;
 use Statikbe\FilamentFlexibleContentBlocks\ContentBlocks\OverviewBlock;
 use Statikbe\FilamentFlexibleContentBlocks\ContentBlocks\TextBlock;
 use Statikbe\FilamentFlexibleContentBlocks\ContentBlocks\TextImageBlock;
+use Statikbe\FilamentFlexibleContentBlocks\Exceptions\ThemeViewNotFoundException;
 use Statikbe\FilamentFlexibleContentBlocks\FilamentFlexibleBlocksConfig;
+use Statikbe\FilamentFlexibleContentBlocks\Models\Contracts\HasContentBlocksTheme;
 use Statikbe\FilamentFlexibleContentBlocks\Tests\Models\TranslatablePage;
 use Statikbe\FilamentFlexibleContentBlocks\View\Components\ContentBlocks;
 use Statikbe\FilamentFlexibleContentBlocks\View\Components\Hero;
+use Statikbe\FilamentFlexibleContentBlocks\View\ThemeScope;
 
 function pageWithTheme(?string $theme): TranslatablePage
 {
-    $page = new class extends TranslatablePage
+    $page = new class extends TranslatablePage implements HasContentBlocksTheme
     {
         public ?string $theme = null;
 
@@ -35,8 +38,15 @@ beforeEach(function () {
     config(['filament-flexible-content-blocks.theme' => 'tailwind']);
 });
 
-it('returns the config theme when the model has no theme hook', function () {
-    $page = new TranslatablePage;
+it('returns the config theme when the model does not implement the theme contract', function () {
+    $page = new class extends TranslatablePage
+    {
+        // without the HasContentBlocksTheme contract this method is not used:
+        public function getContentBlocksTheme(): ?string
+        {
+            return 'filament';
+        }
+    };
 
     expect(FilamentFlexibleBlocksConfig::getViewThemePrefix($page))
         ->toBe(FilamentFlexibleBlocksConfig::getViewThemePrefix())
@@ -128,7 +138,7 @@ it('renders the overview cards in the model theme', function () {
 });
 
 it('renders the hero call to actions and background video in the model theme', function () {
-    $page = new class extends TranslatablePage
+    $page = new class extends TranslatablePage implements HasContentBlocksTheme
     {
         public function getContentBlocksTheme(): ?string
         {
@@ -175,8 +185,9 @@ it('renders the hero call to actions and background video in the model theme', f
 });
 
 it('uses the model theme in the editor preview', function () {
-    expect(AbstractContentBlock::getPreviewViewForModel(pageWithTheme('filament')))
-        ->toBe('filament-flexible-content-blocks::content-blocks.filament.preview');
+    $preview = FilamentFlexibleBlocksConfig::withTheme(pageWithTheme('filament'), fn () => AbstractContentBlock::getPreviewView());
+
+    expect($preview)->toBe('filament-flexible-content-blocks::content-blocks.filament.preview');
 });
 
 it('keeps the argument-less getPreviewView on the config theme', function () {
@@ -216,4 +227,54 @@ it('renders a text block in the filament theme', function () {
     expect($view->name())->toBe('filament-flexible-content-blocks::content-blocks.filament.text')
         ->and($html)->toContain('A &lt;b&gt;title&lt;/b&gt;')
         ->and($html)->toContain('<p>Some content</p>');
+});
+
+it('accepts a theme name in withTheme', function () {
+    expect(FilamentFlexibleBlocksConfig::withTheme('filament', fn () => FilamentFlexibleBlocksConfig::getViewThemePrefix()))
+        ->toBe('filament.');
+});
+
+it('keeps the surrounding theme for a model without a theme of its own', function () {
+    $prefixes = FilamentFlexibleBlocksConfig::withTheme('filament', fn () => [
+        FilamentFlexibleBlocksConfig::getViewThemePrefix(new TranslatablePage),
+        FilamentFlexibleBlocksConfig::getViewThemePrefix(pageWithTheme(null)),
+        FilamentFlexibleBlocksConfig::withTheme(pageWithTheme(null), fn () => FilamentFlexibleBlocksConfig::getViewThemePrefix()),
+    ]);
+
+    expect($prefixes)->toBe(['filament.', 'filament.', 'filament.']);
+});
+
+it('does not expose the page as view data of the content blocks component', function () {
+    expect((new ContentBlocks(pageWithTheme('filament')))->data())->not->toHaveKey('page');
+});
+
+it('starts every request with an empty theme scope', function () {
+    app(ThemeScope::class)->run('filament', function () {
+        app()->forgetScopedInstances();
+
+        expect(FilamentFlexibleBlocksConfig::getViewThemePrefix())->toBe('tailwind.');
+    });
+});
+
+it('throws a clear exception when the theme has no view for a block', function () {
+    $block = new HtmlBlock(pageWithTheme('does-not-exist'), ['html' => '<p>x</p>']);
+
+    expect(fn () => $block->render())->toThrow(
+        ThemeViewNotFoundException::class,
+        'The content blocks theme [does-not-exist] has no view [filament-flexible-content-blocks::content-blocks.does-not-exist.html]'
+    );
+});
+
+it('falls back to the configured fallback theme when the theme has no view', function () {
+    config(['filament-flexible-content-blocks.theme_fallback' => 'tailwind']);
+    $block = new HtmlBlock(pageWithTheme('does-not-exist'), ['html' => '<p>x</p>']);
+
+    expect($block->render()->name())->toBe('filament-flexible-content-blocks::content-blocks.tailwind.html');
+});
+
+it('throws when neither the theme nor the fallback theme has the view', function () {
+    config(['filament-flexible-content-blocks.theme_fallback' => 'also-missing']);
+
+    expect(fn () => FilamentFlexibleBlocksConfig::getThemedViewName('components', 'card', 'does-not-exist'))
+        ->toThrow(ThemeViewNotFoundException::class);
 });

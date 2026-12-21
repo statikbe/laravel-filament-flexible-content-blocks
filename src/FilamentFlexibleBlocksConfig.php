@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Routing\Route;
 use Illuminate\Routing\RouteCollection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
@@ -26,8 +27,11 @@ use Statikbe\FilamentFlexibleContentBlocks\ContentBlocks\QuoteBlock;
 use Statikbe\FilamentFlexibleContentBlocks\ContentBlocks\TemplateBlock;
 use Statikbe\FilamentFlexibleContentBlocks\ContentBlocks\TextImageBlock;
 use Statikbe\FilamentFlexibleContentBlocks\ContentBlocks\VideoBlock;
+use Statikbe\FilamentFlexibleContentBlocks\Exceptions\ThemeViewNotFoundException;
+use Statikbe\FilamentFlexibleContentBlocks\Models\Contracts\HasContentBlocksTheme;
 use Statikbe\FilamentFlexibleContentBlocks\Models\Contracts\HasOverviewAttributes;
 use Statikbe\FilamentFlexibleContentBlocks\Replacer\TextParameterReplacer;
+use Statikbe\FilamentFlexibleContentBlocks\View\ThemeScope;
 
 class FilamentFlexibleBlocksConfig
 {
@@ -298,41 +302,89 @@ class FilamentFlexibleBlocksConfig
     }
 
     /**
-     * Models that are currently being rendered, innermost last. See withTheme().
-     *
-     * @var array<object>
+     * The theme to use when a view does not exist in the theme being rendered, or null to throw a
+     * ThemeViewNotFoundException instead.
      */
-    private static array $themeScope = [];
+    public static function getThemeFallback(): ?string
+    {
+        $fallback = config('filament-flexible-content-blocks.theme_fallback');
+
+        return is_string($fallback) && trim($fallback) !== '' ? trim($fallback) : null;
+    }
 
     /**
-     * A model can override the global theme by defining `getContentBlocksTheme(): ?string`.
-     * Without an explicit model, the model of the surrounding withTheme() scope is used.
+     * Resolves the theme to render with. In order: the given theme name or the theme of a model that implements
+     * HasContentBlocksTheme, then the theme of the surrounding withTheme() scope, then the config theme.
      */
-    public static function getViewThemePrefix(?object $model = null): string
+    public static function resolveTheme(object|string|null $themeOrModel = null): ?string
     {
-        $model ??= end(self::$themeScope) ?: null;
-        $modelTheme = ($model && method_exists($model, 'getContentBlocksTheme')) ? $model->getContentBlocksTheme() : null;
-        $theme = $modelTheme ?: FilamentFlexibleBlocksConfig::getTheme();
+        return static::getExplicitTheme($themeOrModel)
+            ?? app(ThemeScope::class)->current()
+            ?? static::getTheme();
+    }
+
+    public static function getViewThemePrefix(object|string|null $themeOrModel = null): string
+    {
+        $theme = static::resolveTheme($themeOrModel);
 
         return $theme ? $theme.'.' : '';
     }
 
     /**
-     * Runs the callback with the model's theme as the default theme for every getViewThemePrefix() call inside it.
+     * Runs the callback with the given theme, or the model's theme, as the theme of every view rendered inside it.
+     * A model without a theme of its own keeps the surrounding theme.
      */
-    public static function withTheme(?object $model, Closure $callback): mixed
+    public static function withTheme(object|string|null $themeOrModel, Closure $callback): mixed
     {
-        if (! $model) {
-            return $callback();
+        return app(ThemeScope::class)->run(static::getExplicitTheme($themeOrModel), $callback);
+    }
+
+    /**
+     * Returns the full name of a package view in the resolved theme, e.g. directory `content-blocks` and name `text`
+     * become `filament-flexible-content-blocks::content-blocks.filament.text`. Falls back to the `theme_fallback`
+     * theme when the view does not exist in the resolved theme.
+     *
+     * @param  string  $directory  the view directory of the package: `content-blocks` or `components`.
+     * @param  string  $name  the view name within the theme, e.g. `text-image` or `card`.
+     *
+     * @throws ThemeViewNotFoundException when the view exists in neither theme.
+     */
+    public static function getThemedViewName(string $directory, string $name, object|string|null $themeOrModel = null): string
+    {
+        $theme = static::resolveTheme($themeOrModel);
+        $viewName = static::buildThemedViewName($directory, $name, $theme);
+
+        if (View::exists($viewName)) {
+            return $viewName;
         }
 
-        self::$themeScope[] = $model;
-
-        try {
-            return $callback();
-        } finally {
-            array_pop(self::$themeScope);
+        $fallback = static::getThemeFallback();
+        if ($fallback && $fallback !== $theme) {
+            $fallbackViewName = static::buildThemedViewName($directory, $name, $fallback);
+            if (View::exists($fallbackViewName)) {
+                return $fallbackViewName;
+            }
         }
+
+        throw ThemeViewNotFoundException::make($viewName, $theme, is_object($themeOrModel) ? $themeOrModel : null);
+    }
+
+    protected static function buildThemedViewName(string $directory, string $name, ?string $theme): string
+    {
+        $themePrefix = $theme ? $theme.'.' : '';
+
+        return "filament-flexible-content-blocks::{$directory}.{$themePrefix}{$name}";
+    }
+
+    protected static function getExplicitTheme(object|string|null $themeOrModel): ?string
+    {
+        $theme = match (true) {
+            $themeOrModel instanceof HasContentBlocksTheme => $themeOrModel->getContentBlocksTheme(),
+            is_string($themeOrModel) => $themeOrModel,
+            default => null,
+        };
+
+        return $theme !== null && trim($theme) !== '' ? trim($theme) : null;
     }
 
     public static function getAuthorModel(): string

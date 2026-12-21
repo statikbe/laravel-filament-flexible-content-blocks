@@ -68,7 +68,7 @@ abstract class AbstractFilamentFlexibleContentBlock extends AbstractContentBlock
 
     public function render()
     {
-        $themePrefix = FilamentFlexibleBlocksConfig::getViewThemePrefix($this->record);
+        $theme = FilamentFlexibleBlocksConfig::resolveTheme($this->record);
 
         $templateSuffix = static::getNameSuffix();
         if (method_exists($this, 'getBlockStyleTemplateSuffix')) {
@@ -78,7 +78,10 @@ abstract class AbstractFilamentFlexibleContentBlock extends AbstractContentBlock
             }
         }
 
-        return ThemeScopedView::make("filament-flexible-content-blocks::content-blocks.{$themePrefix}{$templateSuffix}", $this->record);
+        return ThemeScopedView::make(
+            FilamentFlexibleBlocksConfig::getThemedViewName('content-blocks', $templateSuffix, $this->record),
+            $theme
+        );
     }
 
     public function getSearchableContent(): array

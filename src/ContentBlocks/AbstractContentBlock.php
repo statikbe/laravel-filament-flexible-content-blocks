@@ -124,12 +124,7 @@ abstract class AbstractContentBlock extends Component
 
     public static function getPreviewView(): string
     {
-        return static::getPreviewViewForModel();
-    }
-
-    public static function getPreviewViewForModel(?object $model = null): string
-    {
-        $themePrefix = FilamentFlexibleBlocksConfig::getViewThemePrefix($model);
+        $themePrefix = FilamentFlexibleBlocksConfig::getViewThemePrefix();
 
         return "filament-flexible-content-blocks::content-blocks.{$themePrefix}preview";
     }

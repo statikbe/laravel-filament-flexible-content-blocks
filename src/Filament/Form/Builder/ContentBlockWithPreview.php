@@ -28,7 +28,11 @@ class ContentBlockWithPreview extends Block
         $component = new $this->contentBlockClass($this->getRecord(), $data);
         $stylesheetPath = FilamentFlexibleBlocksConfig::getBlockPreviewStylesheet();
 
-        return ThemeScopedView::make($component->getPreviewViewForModel($this->getRecord()), $this->getRecord())->with([
+        // resolve the preview view inside the record's theme scope, so blocks that override getPreviewView() keep working:
+        $theme = FilamentFlexibleBlocksConfig::resolveTheme($this->getRecord());
+        $previewView = FilamentFlexibleBlocksConfig::withTheme($theme, fn () => $component->getPreviewView());
+
+        return ThemeScopedView::make($previewView, $theme)->with([
             'component' => $component,
             'stylesheet' => $stylesheetPath ? Vite::asset($stylesheetPath) : null,
         ]);

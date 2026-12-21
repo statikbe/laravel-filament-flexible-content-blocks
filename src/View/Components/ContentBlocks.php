@@ -15,11 +15,14 @@ class ContentBlocks extends Component
      */
     public array $contentBlocks = [];
 
-    public HasContentBlocks $page;
+    /**
+     * The theme of the page, resolved when the component is created.
+     */
+    private ?string $contentBlocksTheme;
 
     public function __construct(HasContentBlocks $page)
     {
-        $this->page = $page;
+        $this->contentBlocksTheme = FilamentFlexibleBlocksConfig::resolveTheme($page);
         $this->contentBlocks = $this->createBlocks($page);
     }
 
@@ -48,9 +51,10 @@ class ContentBlocks extends Component
 
     public function render()
     {
-        $themePrefix = FilamentFlexibleBlocksConfig::getViewThemePrefix($this->page);
-
-        return ThemeScopedView::make("filament-flexible-content-blocks::components.{$themePrefix}content-blocks", $this->page);
+        return ThemeScopedView::make(
+            FilamentFlexibleBlocksConfig::getThemedViewName('components', 'content-blocks', $this->contentBlocksTheme),
+            $this->contentBlocksTheme
+        );
     }
 
     /**

@@ -55,6 +55,16 @@ Creating a new theme is done by publishing the views (see README.md) and then re
 available themes include:
 - `tailwind`
 - `bootstrap4-kul`
+- `filament` (see [the README](../README.md#filament-theme))
+
+A model can use another theme than this one by implementing `HasContentBlocksTheme`, see [Theme per model](../README.md#theme-per-model).
+
+When a theme has no view for a block or component, a `ThemeViewNotFoundException` is thrown. To render the view of
+another theme instead, set a fallback theme:
+
+```php
+'theme_fallback' => 'tailwind',
+```
 
 ### bootstrap4-kul
 

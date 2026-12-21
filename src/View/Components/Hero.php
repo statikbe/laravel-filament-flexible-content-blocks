@@ -19,6 +19,11 @@ class Hero extends Component
 {
     public HasPageAttributes|HasHeroImageAttributes|HasHeroCallToActionsAttribute|HasIntroAttribute|HasHeroVideoAttribute $page;
 
+    /**
+     * The theme of the page, resolved when the component is created.
+     */
+    private ?string $contentBlocksTheme;
+
     public string $title;
 
     public ?string $intro = null;
@@ -33,6 +38,7 @@ class Hero extends Component
     public function __construct(HasPageAttributes|HasHeroImageAttributes|HasHeroCallToActionsAttribute|HasIntroAttribute|HasHeroVideoAttribute $page)
     {
         $this->page = $page;
+        $this->contentBlocksTheme = FilamentFlexibleBlocksConfig::resolveTheme($page);
 
         if ($page->getTitle()) {
             $this->title = $page->getTitle();
@@ -92,8 +98,9 @@ class Hero extends Component
 
     public function render()
     {
-        $themePrefix = FilamentFlexibleBlocksConfig::getViewThemePrefix($this->page);
-
-        return ThemeScopedView::make("filament-flexible-content-blocks::components.{$themePrefix}hero", $this->page);
+        return ThemeScopedView::make(
+            FilamentFlexibleBlocksConfig::getThemedViewName('components', 'hero', $this->contentBlocksTheme),
+            $this->contentBlocksTheme
+        );
     }
 }
