@@ -2,6 +2,17 @@
 
 All notable changes to `laravel-filament-flexible-content-blocks` will be documented in this file.
 
+## v4.5.1 - 2026-12-22
+
+### What's Changed
+
+* Fix openai-php/laravel vulnerability
+* chore(deps): bump stefanzweifel/changelog-updater-action from 1.13.3 to 1.13.4 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/122
+* chore(deps): bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.1 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/123
+* chore(deps): bump vite from 8.3.8 to 8.4.3 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/124
+
+**Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v4.5.0...v4.5.1
+
 ## v3.1.8 - 2026-12-22
 
 * Fix openai-php/laravel vulnerability
