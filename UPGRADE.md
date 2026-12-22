@@ -1,6 +1,6 @@
 # Upgrades
 
-## v2.1.1
+## v3.1.8
 
 ### openai-php/laravel 0.22 is now required
 
