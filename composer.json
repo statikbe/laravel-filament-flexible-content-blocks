@@ -41,7 +41,7 @@
         "filament/spatie-laravel-media-library-plugin": "^4.0|^5.0",
         "lara-zeus/spatie-translatable": "^1.0|^2.0",
         "illuminate/contracts": "^11.28|^12.0|^13.0",
-        "openai-php/laravel": "^0.19|^0.20|^0.21|^0.22",
+        "openai-php/laravel": "^0.22",
         "spatie/laravel-package-tools": "^1.13",
         "spatie/laravel-sluggable": "^3.4|^4.0|^5.0|^6.0",
         "spatie/laravel-translatable": "^6.3",

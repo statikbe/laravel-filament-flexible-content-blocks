@@ -1,5 +1,14 @@
 # Upgrades
 
+## Unreleased
+
+### openai-php/laravel 0.22 is now required
+
+The constraint changed from `^0.19|^0.20|^0.21|^0.22` to `^0.22`. All `openai-php/client` versions up to and including
+0.21.0 are affected by a security advisory ([GHSA-g2jm-j3rw-vqcm](https://github.com/openai-php/client/security/advisories/GHSA-g2jm-j3rw-vqcm)),
+so Composer refuses to install them. Version 0.22 requires Laravel 12.70 or higher, or Laravel 13. If your application
+requires `openai-php/laravel` or `openai-php/client` directly, update those constraints to `^0.22` as well.
+
 ## v4.3
 
 v4.3 widens the supported dependency ranges. No code changes are needed for most applications, but check the points below.
