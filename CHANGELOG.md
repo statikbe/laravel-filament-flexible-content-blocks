@@ -2,6 +2,12 @@
 
 All notable changes to `laravel-filament-flexible-content-blocks` will be documented in this file.
 
+## v3.1.8 - 2026-12-22
+
+* Fix openai-php/laravel vulnerability
+
+**Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v3.1.7...v3.1.8
+
 ## v4.5.0 - 2026-12-21
 
 ### What's Changed
@@ -30,8 +36,8 @@ All notable changes to `laravel-filament-flexible-content-blocks` will be docume
 ### What's Changed
 
 * added support for noindex and nofollow fields for robots
-* chore(deps): bump vite from 8.3.7 to 8.3.8 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/116
-* chore(deps): bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.3 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/118
+* chore(deps): bump vite from 8.3.7 to 8.3.8 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/116
+* chore(deps): bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.3 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/118
 
 **Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v4.3.0...v4.4.0
 
@@ -39,11 +45,11 @@ All notable changes to `laravel-filament-flexible-content-blocks` will be docume
 
 ### What's Changed
 
-* Bump shivammathur/setup-php from 2.37.2 to 2.40.0 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/109
-* Bump vite from 8.3.3 to 8.3.4 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/110
-* Bump stefanzweifel/git-auto-commit-action from 7.2.0 to 7.2.1 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/111
-* Bump vite from 8.3.4 to 8.3.5 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/112
-* Bump vite from 8.3.5 to 8.3.7 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/114
+* Bump shivammathur/setup-php from 2.37.2 to 2.40.0 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/109
+* Bump vite from 8.3.3 to 8.3.4 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/110
+* Bump stefanzweifel/git-auto-commit-action from 7.2.0 to 7.2.1 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/111
+* Bump vite from 8.3.4 to 8.3.5 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/112
+* Bump vite from 8.3.5 to 8.3.7 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/114
 * chore(deps): allow the latest dependency majors by @vanneszias in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/113
 * test: cover translated slug route binding across locales + v4.3 upgrade notes by @sten in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/115
 
@@ -54,9 +60,9 @@ All notable changes to `laravel-filament-flexible-content-blocks` will be docume
 ### What's Changed
 
 * Filament theme for rendering content blocks within Filament. by @sten in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/98
-* Bump vite from 8.2.2 to 8.3.0 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/106
-* Bump vite from 8.3.0 to 8.3.1 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/107
-* Bump vite from 8.3.1 to 8.3.3 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/108
+* Bump vite from 8.2.2 to 8.3.0 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/106
+* Bump vite from 8.3.0 to 8.3.1 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/107
+* Bump vite from 8.3.1 to 8.3.3 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/108
 
 **Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v4.1.8...v4.2
 
@@ -69,8 +75,8 @@ All notable changes to `laravel-filament-flexible-content-blocks` will be docume
 ### What's Changed
 
 * Fix translation string of SEO AI action
-* Bump vite from 7.3.1 to 8.1.5 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/102
-* Bump typescript from 5.9.3 to 7.0.2 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/101
+* Bump vite from 7.3.1 to 8.1.5 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/102
+* Bump typescript from 5.9.3 to 7.0.2 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/101
 
 **Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v4.1.6...v4.1.7
 
@@ -80,7 +86,7 @@ All notable changes to `laravel-filament-flexible-content-blocks` will be docume
 
 * Fix bug in PublishedColumn when sorting.
 * Fix plumbphp security warnings.
-* Bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/99
+* Bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/99
 
 **Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v4.1.5...v4.1.6
 
@@ -117,7 +123,7 @@ Search and order on the active locale's value via JSON arrow paths (title->en) i
 
 * fix: copy rich editor content as html, not tiptap json by @sevbesau in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/96
 * fix: use PHP 8.3+ matrix and --no-coverage to fix CI failures by @vanneszias in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/94
-* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/95
+* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/95
 
 **Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v4.1.0...v4.1.1
 
@@ -132,7 +138,7 @@ Search and order on the active locale's value via JSON arrow paths (title->en) i
 ### What's Changed
 
 * Laravel 13 support by @vanneszias in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/93
-* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/92
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/92
 
 ### New Contributors
 
@@ -150,7 +156,7 @@ Search and order on the active locale's value via JSON arrow paths (title->en) i
 
 ### What's Changed
 
-* Bump ramsey/composer-install from 3 to 4 by @dependabot[bot] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/91
+* Bump ramsey/composer-install from 3 to 4 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/91
 * Make the published scope compatible with postgresql
 
 **Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v4.0.3...v4.0.4
@@ -214,7 +220,7 @@ Add getters and parameter replacement to title, intro, seo_title, seo_descriptio
 ## v4.0.1 - 2026-02-18
 
 - Add getters and parameter replacement to title, intro, seo_title, seo_description, overview_title, overview_description, hero_title & hero_copyright
-- Fix typing for icons from Heroicon to \BackedEnum to allow any icon set.
+- Fix typing for icons from Heroicon to \\BackedEnum to allow any icon set.
 
 **Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v4.0.0...v4.0.1
 
@@ -386,7 +392,7 @@ Fix bug in call to actions
 
 ### What's Changed
 
-* [flex content blocks] fix so that one can overrule the 'call_to_actio… by @bverbist in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/68
+* \[flex content blocks\] fix so that one can overrule the 'call_to_actio… by @bverbist in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/68
 
 **Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v2.5.0...v.2.5.1
 
@@ -640,7 +646,7 @@ Fix bug in translatable spatie medialibrary image upload field, that would delet
 
 ## v0.1.7 - 2023-05-12
 
-- Table filter to filter published/unpublished models: Statikbe\FilamentFlexibleContentBlocks\Filament\Table\Filters\PublishedFilter
+- Table filter to filter published/unpublished models: Statikbe\\FilamentFlexibleContentBlocks\\Filament\\Table\\Filters\\PublishedFilter
 - unpublished scope
 - sortable title table column
 
