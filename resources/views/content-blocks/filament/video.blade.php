@@ -1,3 +1,4 @@
+@if ($hasVideo())
 <x-filament::section class="content-block content-block--video" aria-label="video">
     @if ($hasOverlayImage())
         <div x-data="{ isPlaying: false, embedUrl: '{{ $getEmbedSrc() }}' }" class="cursor-pointer group" aria-hidden="true">
@@ -39,3 +40,4 @@
         </div>
     @endif
 </x-filament::section>
+@endif

@@ -6,6 +6,7 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\Builder;
 use Filament\Resources\Pages\Page;
 use Filament\Support\Enums\Width;
+use Illuminate\Validation\ValidationException;
 use Livewire\Component as Livewire;
 use Statikbe\FilamentFlexibleContentBlocks\FilamentFlexibleBlocksConfig;
 
@@ -61,5 +62,32 @@ class ContentBlocksField extends Builder
                     ->color('gray')
                     ->extraAttributes(['class' => 'content-blocks-expand-all']),
             );
+    }
+
+    /**
+     * Validates only the content blocks, without the other fields of the form.
+     *
+     * @throws ValidationException
+     */
+    public function validateContentBlocks(): void
+    {
+        $rules = [];
+        $messages = [];
+        $attributes = [];
+
+        $this->dehydrateValidationRules($rules);
+        $this->dehydrateValidationMessages($messages);
+        $this->dehydrateValidationAttributes($attributes);
+
+        // collect the rules of all blocks, so the errors of every invalid block are reported at once:
+        foreach ($this->getChildSchemas() as $blockSchema) {
+            $rules = [...$rules, ...$blockSchema->getValidationRules()];
+            $messages = [...$messages, ...$blockSchema->getValidationMessages()];
+            $attributes = [...$attributes, ...$blockSchema->getValidationAttributes()];
+        }
+
+        if ($rules) {
+            $this->getLivewire()->validate($rules, $messages, $attributes);
+        }
     }
 }
