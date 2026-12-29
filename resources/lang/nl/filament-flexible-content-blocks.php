@@ -71,9 +71,9 @@ return [
     'form_component.copy_content_blocks_to_other_locales.error_model_not_translatable' => 'Het model is niet vertaalbaar.',
     'form_component.copy_content_blocks_to_other_locales.success' => 'De inhoudsblokken zijn gekopieerd naar de andere talen!',
     'form_component.copy_content_blocks_to_other_locales.error' => 'Er was een fout tijdens het kopiëren van de inhoudsblokken: <strong>:error</strong>',
-    'form_component.copy_content_blocks_to_other_locales.error_invalid' => 'De inhoudsblokken zijn niet gekopieerd, omdat sommige ongeldig zijn. Verbeter de fouten in het formulier en probeer opnieuw.',
+    'form_component.copy_content_blocks_to_other_locales.error_invalid' => 'Er is niets gekopieerd, omdat het formulier fouten bevat. Verbeter de fouten en probeer opnieuw.',
     'form_component.copy_content_blocks_to_other_locales.modal_heading' => 'Kopieer de inhoudsblokken',
-    'form_component.copy_content_blocks_to_other_locales.modal_subheading' => 'Dit kopieert alle inhoudsblokken van deze taal naar alle andere talen. Bestaande vertaalde inhoudsblokken zullen verwijderd en overschreven worden! Ben je zeker?',
+    'form_component.copy_content_blocks_to_other_locales.modal_subheading' => 'Dit bewaart de pagina en kopieert alle inhoudsblokken van deze taal naar alle andere talen. Bestaande vertaalde inhoudsblokken zullen verwijderd en overschreven worden! Ben je zeker?',
     'form_component.copy_content_blocks_to_other_locales.modal_button' => 'Kopieer inhoudsblokken',
 
     'form_component.content_blocks.text.title' => 'Titel',

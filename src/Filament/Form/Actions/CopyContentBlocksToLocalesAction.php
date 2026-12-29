@@ -3,7 +3,7 @@
 namespace Statikbe\FilamentFlexibleContentBlocks\Filament\Form\Actions;
 
 use Filament\Actions\Action;
-use Filament\Notifications\Notification;
+use Filament\Resources\Pages\EditRecord;
 use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Utilities\Get;
@@ -34,9 +34,16 @@ class CopyContentBlocksToLocalesAction extends Actions
                 // hide if there is only one locale available
                 ->hidden(fn ($livewire) => method_exists($livewire, 'getTranslatableLocales') && count($livewire->getTranslatableLocales()) <= 1)
                 ->action(function (Get $get, Model&HasMedia $record, Livewire $livewire, Component $schemaComponent) {
-                    static::validateContentBlocks($schemaComponent, $livewire);
-
                     $handler = new CopyContentBlocksToLocalesActionHandler;
+
+                    if ($livewire instanceof EditRecord) {
+                        $handler->saveAndCopy($livewire);
+
+                        return;
+                    }
+
+                    // forms outside an edit page, e.g. in a modal, cannot be saved from here:
+                    static::validateContentBlocks($schemaComponent, $livewire);
                     $handler->handle($record, $livewire, $get(ContentBlocksField::FIELD));
                 }),
         ]);
@@ -62,15 +69,7 @@ class CopyContentBlocksToLocalesAction extends Actions
         try {
             $contentBlocksField->validateContentBlocks();
         } catch (ValidationException $exception) {
-            Notification::make()
-                ->title(trans('filament-flexible-content-blocks::filament-flexible-content-blocks.form_component.copy_content_blocks_to_other_locales.error_invalid'))
-                ->danger()
-                ->send();
-
-            // close the confirmation modal, otherwise it covers the errors on the form:
-            if (method_exists($livewire, 'unmountAction')) {
-                $livewire->unmountAction();
-            }
+            (new CopyContentBlocksToLocalesActionHandler)->reportInvalidForm($livewire);
 
             throw $exception;
         }

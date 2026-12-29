@@ -71,9 +71,9 @@ return [
     'form_component.copy_content_blocks_to_other_locales.error_model_not_translatable' => 'Le modèle n\'est pas traduisible.',
     'form_component.copy_content_blocks_to_other_locales.success' => 'Les blocs de contenu ont été copiés vers les autres langues !',
     'form_component.copy_content_blocks_to_other_locales.error' => 'Il y a eu une erreur lors de la copie des blocs de contenu : <strong>:error</strong>',
-    'form_component.copy_content_blocks_to_other_locales.error_invalid' => 'Les blocs de contenu n\'ont pas été copiés, car certains ne sont pas valides. Corrigez les erreurs dans le formulaire et réessayez.',
+    'form_component.copy_content_blocks_to_other_locales.error_invalid' => 'Rien n\'a été copié, car le formulaire contient des erreurs. Corrigez les erreurs et réessayez.',
     'form_component.copy_content_blocks_to_other_locales.modal_heading' => 'Copier les blocs de contenu',
-    'form_component.copy_content_blocks_to_other_locales.modal_subheading' => 'Ceci copiera tous les blocs de contenu de cette langue vers toutes les autres langues. Les blocs de contenu traduits existants seront supprimés et écrasés ! Êtes-vous sûr ?',
+    'form_component.copy_content_blocks_to_other_locales.modal_subheading' => 'Ceci enregistrera la page et copiera tous les blocs de contenu de cette langue vers toutes les autres langues. Les blocs de contenu traduits existants seront supprimés et écrasés ! Êtes-vous sûr ?',
     'form_component.copy_content_blocks_to_other_locales.modal_button' => 'Copier les blocs de contenu',
 
     'form_component.content_blocks.text.title' => 'Titre',

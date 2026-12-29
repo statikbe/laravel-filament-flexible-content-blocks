@@ -5,9 +5,11 @@ namespace Statikbe\FilamentFlexibleContentBlocks\Filament\Actions;
 use Exception;
 use Filament\Forms\Components\RichEditor\RichContentRenderer;
 use Filament\Notifications\Notification;
+use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -20,6 +22,45 @@ use Statikbe\FilamentFlexibleContentBlocks\FilamentFlexibleContentBlocks;
  */
 class CopyContentBlocksToLocalesActionHandler
 {
+    /**
+     * Saves the page and copies the saved content blocks of the current locale to the other locales.
+     * The page is reloaded after copying, so unsaved changes would be lost without saving first.
+     *
+     * @throws ValidationException when the form is invalid, in that case nothing is saved or copied.
+     */
+    public function saveAndCopy(EditRecord $page): void
+    {
+        try {
+            $page->save(shouldRedirect: false);
+        } catch (ValidationException $exception) {
+            $this->reportInvalidForm($page);
+
+            throw $exception;
+        }
+
+        /** @var Model&HasMedia $record */
+        $record = $page->getRecord();
+        // the media can be loaded before new uploads were saved:
+        $record->unsetRelation('media');
+
+        $this->handle($record, $page, $record->getAttribute(ContentBlocksField::FIELD));
+    }
+
+    /**
+     * Notifies the user that nothing is copied, and closes the confirmation modal, because it covers the errors on the form.
+     */
+    public function reportInvalidForm(Component $livewire): void
+    {
+        Notification::make()
+            ->title(trans('filament-flexible-content-blocks::filament-flexible-content-blocks.form_component.copy_content_blocks_to_other_locales.error_invalid'))
+            ->danger()
+            ->send();
+
+        if (method_exists($livewire, 'unmountAction')) {
+            $livewire->unmountAction();
+        }
+    }
+
     public function handle(Model&HasMedia $record, Component $livewire, ?array $contentBlocks): void
     {
         if ($contentBlocks) {
