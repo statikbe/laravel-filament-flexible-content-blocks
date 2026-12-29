@@ -1,3 +1,4 @@
+@if ($hasVideo())
 <section class="section section--default" aria-label="video">
     <div class="tw-container">
         @if ($hasOverlayImage())
@@ -60,3 +61,4 @@
         @endif
     </div>
 </section>
+@endif

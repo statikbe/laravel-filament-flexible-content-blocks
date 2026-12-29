@@ -1,3 +1,4 @@
+@if ($hasVideo())
 <div class="content-block content-block--video"
          aria-label="video"
 >
@@ -45,3 +46,4 @@
         @endif
     </div>
 </div>
+@endif

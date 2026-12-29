@@ -47,11 +47,18 @@ trait TranslatableWithMedia
             try {
                 $this->form->validate();
             } catch (ValidationException $exception) {
-                if (! array_key_exists($locale, $existingLocales)) {
+                if (! in_array($locale, $existingLocales)) {
                     continue;
                 }
 
-                $this->setActiveLocale($locale);
+                // show the invalid locale, and keep the unsaved changes of the current one:
+                $this->data = $originalData;
+                $this->oldActiveLocale = $this->activeLocale;
+                $this->activeLocale = $locale;
+                $this->updatedActiveLocale();
+
+                // refilling the form gives the blocks new keys, so validate again to link the errors to the visible fields:
+                $this->form->validate();
 
                 throw $exception;
             }

@@ -7,6 +7,7 @@ use Filament\Schemas\Components\Grid;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Model;
 use MediaEmbed\MediaEmbed;
+use MediaEmbed\Object\MediaObject;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\MediaCollections\HtmlableMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -68,27 +69,27 @@ class VideoBlock extends AbstractFilamentFlexibleContentBlock
         ];
     }
 
+    /**
+     * Whether the URL can be embedded. Stored blocks can have a missing or unsupported URL.
+     */
+    public function hasVideo(): bool
+    {
+        return $this->parseEmbedUrl() !== null;
+    }
+
     public function getEmbedCode(array $attributes = []): ?string
     {
-        $mediaObject = (new MediaEmbed)->parseUrl($this->embedUrl);
-        if (! $mediaObject) {
-            return '';
-        }
-        $mediaObject = $mediaObject->withAttribute($attributes);
-
-        return $mediaObject->getEmbedCode();
+        return $this->parseEmbedUrl()?->withAttribute($attributes)->getEmbedCode() ?? '';
     }
 
     public function getEmbedSrc(array $attributes = []): ?string
     {
-        $mediaObject = (new MediaEmbed)->parseUrl($this->embedUrl);
-        if (! $mediaObject) {
-            return '';
-        }
+        return $this->parseEmbedUrl()?->withAttribute($attributes)->getEmbedSrc() ?? '';
+    }
 
-        $mediaObject = $mediaObject->withAttribute($attributes);
-
-        return $mediaObject->getEmbedSrc();
+    private function parseEmbedUrl(): ?MediaObject
+    {
+        return $this->embedUrl ? (new MediaEmbed)->parseUrl($this->embedUrl) : null;
     }
 
     /**
