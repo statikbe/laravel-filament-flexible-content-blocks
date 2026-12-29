@@ -7,11 +7,20 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\ValidationException;
 use LaraZeus\SpatieTranslatable\Resources\Pages\EditRecord\Concerns\Translatable;
+use Livewire\Attributes\Locked;
 use Statikbe\FilamentFlexibleContentBlocks\Models\Contracts\HasTranslatableMedia;
 
 trait TranslatableWithMedia
 {
     use Translatable;
+
+    /**
+     * The locales that were shown in the form before the current one, so they can have unsaved changes.
+     *
+     * @var array<string>
+     */
+    #[Locked]
+    public array $visitedLocales = [];
 
     /**
      * Temporary overwrite until Filament is fixed.
@@ -47,7 +56,8 @@ trait TranslatableWithMedia
             try {
                 $this->form->validate();
             } catch (ValidationException $exception) {
-                if (! in_array($locale, $existingLocales)) {
+                // an invalid locale that was not opened has no changes to lose, so it should not block saving the others:
+                if (! in_array($locale, $existingLocales) || ! in_array($locale, $this->visitedLocales)) {
                     continue;
                 }
 
@@ -95,6 +105,8 @@ trait TranslatableWithMedia
         }
 
         $this->resetValidation();
+
+        $this->visitedLocales = array_values(array_unique([...$this->visitedLocales, $this->oldActiveLocale]));
 
         $translatableAttributes = $this->getTranslatedAttributesWithTranslatableMedia();
         $emptyTranslatableMedia = Arr::mapWithKeys($this->getRecord()->getTranslatableMediaCollections(), function (string $item, int $key) {
