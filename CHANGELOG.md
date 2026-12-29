@@ -2,6 +2,18 @@
 
 All notable changes to `laravel-filament-flexible-content-blocks` will be documented in this file.
 
+## v4.6.0 - 2026-12-29
+
+### What's Changed
+
+* Prevent invalid content blocks from being stored or breaking the page by @sten in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/129
+* Save the page before copying content blocks to other locales by @sten in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/130
+* chore(deps): bump shivammathur/setup-php from 2.40.0 to 2.41.0 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/126
+* chore(deps): bump vite from 8.4.3 to 8.4.5 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/127
+* chore(deps): bump typescript from 7.0.2 to 7.1.2 by @dependabot\[bot\] in https://github.com/statikbe/laravel-filament-flexible-content-blocks/pull/128
+
+**Full Changelog**: https://github.com/statikbe/laravel-filament-flexible-content-blocks/compare/v4.5.1...v4.6.0
+
 ## v4.5.1 - 2026-12-22
 
 ### What's Changed
